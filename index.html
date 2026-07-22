@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Ledger — CGPA / SGPA Record</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">STUDENT PERFORMANCE RECORD</div>
+      <h1>Academic<br><span>Ledger</span></h1>
+      <p>Log every semester's SGPA, watch your CGPA update in real time, and track your improvement trajectory across terms — kept like a permanent record.</p>
+    </div>
+
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 150 150">
+        <defs>
+          <path id="ringPath" d="M 75,75 m -58,0 a 58,58 0 1,1 116,0 a 58,58 0 1,1 -116,0" />
+        </defs>
+        <circle class="seal-circle" cx="75" cy="75" r="70"/>
+        <circle class="seal-circle-inner" cx="75" cy="75" r="60"/>
+        <text class="seal-ring-text">
+          <textPath href="#ringPath" startOffset="0%">★ VERIFIED RECORD ★ ACADEMIC LEDGER </textPath>
+        </text>
+        <text x="75" y="70" text-anchor="middle" class="seal-center" style="font-size:15px;">GPA</text>
+        <text x="75" y="90" text-anchor="middle" class="seal-center" style="font-size:11px; fill:var(--red-bright);">TRACKER</text>
+      </svg>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Current CGPA</div>
+      <div class="stat-value red" id="statCgpa">0.00</div>
+      <div class="stat-sub" id="statCgpaSub">across 0 semesters</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Highest SGPA</div>
+      <div class="stat-value" id="statHighest">0.00</div>
+      <div class="stat-sub" id="statHighestSub">—</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Latest Change</div>
+      <div class="stat-value" id="statChange">—</div>
+      <div class="stat-sub" id="statChangeSub">vs previous semester</div>
+    </div>
+  </section>
+
+  <section class="panels">
+    <div class="panel">
+      <h2>New Entry</h2>
+      <div class="sub">Add a semester's result to the ledger.</div>
+      <form id="entryForm">
+        <div class="field">
+          <label for="semLabel">Semester Label</label>
+          <input type="text" id="semLabel" placeholder="e.g. Semester 5" maxlength="24" required>
+        </div>
+        <div class="field">
+          <label for="sgpaInput">SGPA (0 – 10)</label>
+          <input type="number" id="sgpaInput" placeholder="e.g. 8.75" step="0.01" min="0" max="10" required>
+        </div>
+        <button type="submit" class="btn-stamp">Stamp Record</button>
+        <div class="error-msg" id="formError"></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Improvement Trajectory</h2>
+      <div class="sub">SGPA progression, semester over semester.</div>
+      <div class="chart-wrap" id="chartWrap">
+        <svg id="cgpaChart" viewBox="0 0 640 280" preserveAspectRatio="none" role="img" aria-label="SGPA improvement trajectory chart"></svg>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+      <div class="legend-row">
+        <span><span class="legend-dot"></span> SGPA per semester</span>
+        <span>Dashed line — running CGPA average</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel records">
+    <h2>Transcript</h2>
+    <div class="sub">Full record of entries — most recent first.</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Semester</th>
+          <th>SGPA</th>
+          <th>Trend</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="recordsBody"></tbody>
+    </table>
+  </section>
+
+  <footer>ACADEMIC LEDGER — DATA HELD IN THIS SESSION ONLY, NOT SAVED AFTER CLOSING</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
